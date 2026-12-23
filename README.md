@@ -6,7 +6,7 @@ the page turns that into 351,232 points that you can walk around. It works with 
 It is all Java, in one process. The network is a vision transformer that somebody else trained in Python; here it runs in [jitNN](https://github.com/beestream-ai/jitNN), from its ONNX file. [TornadoVM](https://github.com/beehive-lab/TornadoVM) compiles the kernels for the GPU while the
 program runs, and a [Quarkus](https://quarkus.io) server puts it on a page.
 
-![A llama on the ice becomes a hologram, then a photo in space; then the Great Wave gets depth](media/hologram.gif)
+![A llama on the ice, seen from the side, becomes a hologram; then the Great Wave gets depth](media/hologram.gif)
 
 [The same as a video](media/hologram.mp4)
 
@@ -45,8 +45,8 @@ JDK 25 on the `PATH` or in `JAVA_HOME`. `./run.sh --plain` starts without the ca
 
 | Median of 5 starts, RTX 3070, JDK 25.0.2 | Without | With |
 |---|---:|---:|
-| The page answers | @PLAINPAGE@ | @AOTPAGE@ |
-| The network is on the GPU | @PLAINGPU@ | @AOTGPU@ |
+| The page answers | 0.49 s | 0.16 s |
+| The network is on the GPU | 5.75 s | 4.78 s |
 
 The page shows these times for its own start. The kernels are still compiled for the GPU at each start; the cache does not cover them.
 
@@ -68,7 +68,7 @@ camera ─> 392 x 224 dots ─> network (jitNN) ─> how near each dot is ─> k
 1. **The network** is [Depth Anything V2 Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small): 25 million weights,
    trained on millions of pictures. It gives 1 / distance in a unit that nobody knows, so near and far are right, but metres are not.
 2. **jitNN reads the ONNX file**, records what the network does, and compiles it into one plan for the GPU. Every later picture replays that
-   plan. A picture takes about @MS@ ms on an RTX 3070.
+   plan. A picture takes about 19 ms on an RTX 3070.
 3. **One step was missing.** The network knows its places in the picture from a map of 37 x 37 squares, and resizes it in every run with a
    cubic filter that jitNN 0.3.0 does not have. [`Model`](src/main/java/demo/hologram/Model.java) does that in Java, once, and takes the step out of the network.
 4. **It would flicker**, because the network sees each picture alone. [`Scene`](src/main/java/demo/hologram/Scene.java) keeps most of the
