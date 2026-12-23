@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hologram</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Hologram</h1>
+  <p>One ordinary camera, no depth sensor. A neural network, in Java on the GPU, sees how far away everything is.</p>
+</header>
+<main id="main">
+  <canvas id="stage" aria-label="The picture in 3D. Drag to turn it, scroll to come closer"></canvas>
+  <p id="hint" role="status">Loading the network</p>
+  <div id="small"><figure><canvas id="flat" width="392" height="224"></canvas><figcaption>what the network gets</figcaption></figure><figure><canvas id="grey" width="392" height="224"></canvas><figcaption>what it says: near is light</figcaption></figure></div>
+  <div class="code" id="panel" hidden>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="depth" aria-selected="true">The network</button><button role="tab" data-tab="model" aria-selected="false">Fitting it</button><button role="tab" data-tab="scene" aria-selected="false">Keeping it steady</button></div>
+    <pre id="code" tabindex="0"></pre>
+  </div>
+</main>
+<nav>
+  <div class="tools" id="pictures"></div>
+  <div class="tools"><button id="camera" aria-pressed="false">Camera</button><button id="open">Your picture or video</button></div>
+  <div class="tools"><button data-look="0" aria-pressed="false">Photo</button><button data-look="1" aria-pressed="true">Hologram</button><button data-look="2" aria-pressed="false">Distance</button></div>
+  <div class="tools"><label>Depth <input type="range" id="depth" min="0" max="100" value="55"></label><label>Hide the background <input type="range" id="cut" min="0" max="80" value="0"></label></div>
+  <div class="tools"><button id="show" aria-pressed="false">Show the code</button></div>
+  <input type="file" id="file" accept="image/*,video/*" hidden>
+</nav>
+<div id="server" class="server" aria-live="polite"><b id="server-name">Quarkus</b><span id="server-facts">connecting</span><span id="speed"></span></div>
+<footer>Network: <a href="https://huggingface.co/depth-anything/Depth-Anything-V2-Small">Depth Anything V2 Small</a>, Apache License 2.0. Film: <a href="https://studio.blender.org/films/caminandes-3/">Caminandes 3: Llamigos</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, a part of it. Your pictures stay on this computer.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

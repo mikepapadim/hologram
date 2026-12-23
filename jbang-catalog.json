@@ -1,0 +1,10 @@
+{
+  "catalogs": {},
+  "aliases": {
+    "hologram": {
+      "script-ref": "Hologram.java",
+      "description": "Your webcam in 3D, by a neural network in Java on the GPU. Quarkus, jitNN, TornadoVM"
+    }
+  },
+  "templates": {}
+}
